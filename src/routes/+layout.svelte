@@ -34,4 +34,17 @@
 </svelte:head>
 
 <Toaster />
-<slot />
+<!-- Shown while the site moves to its new version. Each page fills the screen,
+     so the page takes the height that is left under the banner. -->
+<div class="flex h-dvh flex-col">
+	<div
+		role="status"
+		class="shrink-0 bg-amber-300 px-4 py-2 text-center text-xs font-medium text-black sm:text-sm"
+	>
+		We're upgrading Simple Transfer. The site may be down for a few hours in the
+		coming days.
+	</div>
+	<div class="relative min-h-0 flex-1 [&>main]:h-full">
+		<slot />
+	</div>
+</div>
