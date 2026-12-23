@@ -41,7 +41,7 @@
 		role="status"
 		class="shrink-0 bg-amber-300 px-4 py-2 text-center text-xs font-medium text-black sm:text-sm"
 	>
-		We're upgrading Simple Transfer. The site may be down for a few hours in the
+		I'm upgrading Simple Transfer. The site may be down for a few hours in the
 		coming days.
 	</div>
 	<div class="relative min-h-0 flex-1 [&>main]:h-full">
