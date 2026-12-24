@@ -6,6 +6,9 @@ import { env } from '$env/dynamic/public';
 // know it's only for a short while), and nothing else runs: no uploads, no
 // downloads, no database. Delete the variable and redeploy to undo.
 
+// On for the move. To undo: set this back to false (or revert the commit).
+const MAINTENANCE = true;
+
 const page = `<!doctype html>
 <html lang="en">
 <head>
@@ -39,7 +42,7 @@ const page = `<!doctype html>
 </html>`;
 
 export const handle: Handle = async ({ event, resolve }) => {
-	if (env.PUBLIC_MAINTENANCE !== 'true') return resolve(event);
+	if (!MAINTENANCE && env.PUBLIC_MAINTENANCE !== 'true') return resolve(event);
 	const api = event.url.pathname.startsWith('/api/');
 	return new Response(api ? 'Simple Transfer is moving. Back in a few minutes.' : page, {
 		status: 503,
